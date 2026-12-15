@@ -860,9 +860,9 @@ const submit=async(f,box,p)=>{
   if(sent||!CONFIG.endpoint)try{localStorage.removeItem('spg-draft')}catch(e){}
   box.innerHTML=`<div class="done">${svgI('golf')}<h3>${sent?'상담 신청이 접수되었습니다':'신청 내용이 정리되었습니다'}</h3>
    <p class="note" style="font-size:15.5px">${sent?'남겨 주신 연락처로 담당자가 연락드리겠습니다.':CONFIG.endpoint?'일시적인 문제로 전송되지 않았습니다. 아래 내용을 복사해 전달해 주시거나 잠시 후 다시 시도해 주세요.':'현재 접수 서버가 연결되지 않은 미리보기 화면이라 자동 전송되지 않았습니다. 아래 내용을 복사해 전달해 주세요.'}</p>
-   <pre>${esc(text)}</pre><div class="acts"><button class="btn line" type="button" data-copy>내용 복사</button><button class="btn em" type="button" data-again>새로 작성</button></div></div>`;
-  box.querySelector('[data-copy]').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(text);ev.target.textContent='복사했습니다'}catch(e){ev.target.textContent='복사할 수 없습니다'}});
-  box.querySelector('[data-again]').addEventListener('click',()=>mount(box,p));
+   <pre>${esc(text)}</pre><div class="acts">${sent?'':'<button class="btn line" type="button" data-copy>내용 복사</button>'}<button class="btn em" type="button" data-home>홈으로</button></div></div>`;
+  box.querySelector('[data-copy]')?.addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(text);ev.target.textContent='복사했습니다'}catch(e){ev.target.textContent='복사할 수 없습니다'}});
+  box.querySelector('[data-home]').addEventListener('click',()=>{const d=document.getElementById('modal');if(d&&d.open)d.close();mount($('#mainFormBox'),'main');window.scrollTo({top:0,behavior:'smooth'})});
 };
 mount($('#mainFormBox'),'main');
 
