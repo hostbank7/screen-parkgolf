@@ -97,12 +97,12 @@ header.top .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
 .playbtn .pl,.art.paused .playbtn .pa{display:none}.art.paused .playbtn .pl{display:inline}
 @media(max-width:600px){.playbtn{top:8px;left:8px;width:40px;padding:0;justify-content:center}.playbtn span{display:none}}
 .art>svg{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 30px 60px -20px rgb(0 0 0/.5)}
-.badge{position:absolute;right:-14px;top:-22px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px -14px rgb(0 0 0/.45);max-width:250px}
-.badge b{display:block;font-size:24px;color:var(--em);letter-spacing:-.02em;line-height:1.2}
-.badge span{font-size:14px;color:var(--muted)}
+.badge{position:relative;margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 22px;box-shadow:0 18px 40px -14px rgb(0 0 0/.45)}
+.badge b{font-size:24px;color:var(--em);letter-spacing:-.02em;line-height:1.2}
+.badge span{font-size:15px;color:var(--muted)}
 @media(max-width:600px){.hero .br{display:none}.hero h1{font-size:34px}.price-strip strong{font-size:19px}.price-strip div{padding-right:8px}}
 @media(max-width:380px){.hero h1{font-size:31px}.btn{padding:0 18px;font-size:16px}header.top .btn{padding:0 14px;font-size:14px}.logo{font-size:17px;gap:8px}header.top .wrap{gap:10px}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.badge{position:relative;top:auto;right:auto;margin:16px 0 0;width:auto;max-width:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* 왜 지금 */
 .why .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
@@ -837,7 +837,7 @@ const formHTML=p=>`<form novalidate id="${p}-f">
  <button class="btn em" type="submit">무료 상담 신청하기</button>
 </form>`;
 const mount=(box,p)=>{box.innerHTML=formHTML(p);const f=$('#'+p+'-f');
-  const tel=$('#'+p+'-tel');tel.addEventListener('input',()=>{const d=tel.value.replace(/\D/g,'').slice(0,11);tel.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)});
+  const tel=$('#'+p+'-tel');tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'');if(d.length>2&&d.startsWith('82'))d='0'+d.slice(2);const a=d.startsWith('02')?2:3;d=d.slice(0,a===2?10:11);tel.value=/^1[5-9]/.test(d)?(d=d.slice(0,8),d.length>4?d.slice(0,4)+'-'+d.slice(4):d):d.length<=a?d:d.length<=a+3?d.slice(0,a)+'-'+d.slice(a):d.length<a+8?d.slice(0,a)+'-'+d.slice(a,a+3)+'-'+d.slice(a+3):d.slice(0,a)+'-'+d.slice(a,d.length-4)+'-'+d.slice(-4)});
   try{const d=JSON.parse(localStorage.getItem('spg-draft')||'{}');['name','tel','region','msg'].forEach(k=>{if(d[k])f.elements[k].value=d[k]})}catch(e){}
   f.addEventListener('input',()=>{try{localStorage.setItem('spg-draft',JSON.stringify({name:f.elements.name.value,tel:f.elements.tel.value,region:f.elements.region.value,msg:f.elements.msg.value}))}catch(e){}});
   f.addEventListener('submit',e=>{e.preventDefault();submit(f,box,p)});
