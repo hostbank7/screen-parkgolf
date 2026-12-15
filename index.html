@@ -264,6 +264,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--em);box-
 .side .promise p{font-size:15px;color:var(--muted)}
 .tel{display:none;margin-top:24px;font-size:15px;color:var(--muted)}
 .tel a{display:block;font-size:28px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.tel.mail{margin-top:14px}.tel.mail a{font-size:clamp(18px,2vw,22px);font-weight:700;overflow-wrap:anywhere}
+.tel a:hover{color:var(--em)}
 @media(max-width:900px){.contact .cgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.form .row{grid-template-columns:minmax(0,1fr)}}
 
@@ -582,6 +584,7 @@ dialog .form{padding:6px 26px 26px;box-shadow:none;border:0}
           <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>조건은 계약 전 문서로 확정</b><p>할부 개월 수, 부가세, 설치 범위를 계약 전에 명확히 안내합니다.</p></div></div>
         </div>
         <div class="tel" id="telBox">전화 상담 (직통)<a id="telLink" href="#"></a></div>
+        <div class="tel mail" id="mailBox">이메일 상담<a id="mailLink" href="#"></a></div>
       </div>
       <div class="form card" id="mainFormBox"></div>
     </div>
@@ -630,7 +633,7 @@ dialog .form{padding:6px 26px 26px;box-shadow:none;border:0}
              배포 방법은 apps-script/README.md 참고. 비워 두면 미리보기 모드로 동작합니다.
    phone: 상담 전화번호. 비워 두면 전화 영역이 숨겨집니다.
    biz: 푸터에 표시할 사업자 정보 줄 목록. */
-const CONFIG={endpoint:'',phone:'010-6839-6576',biz:[
+const CONFIG={endpoint:'',phone:'010-6839-6576',email:'screenparkgolf70@gmail.com',biz:[
   '상호 (주)고호랩스 · 대표이사 고용호 · 사업자등록번호 686-88-02794',
   '주소 서울특별시 서초구 마방로6길 8-19 (양재동) 한림빌딩 5층',
   '직통 010-6839-6576 · 팩스 050-4369-6576 · 이메일 screenparkgolf70@gmail.com']};
@@ -739,6 +742,7 @@ $('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q
 
 /* 연락처·사업자 정보 */
 if(CONFIG.phone){$('#telBox').style.display='block';$('#telLink').textContent=CONFIG.phone;$('#telLink').href='tel:'+CONFIG.phone.replace(/[^0-9+]/g,'')}
+if(CONFIG.email){$('#mailBox').style.display='block';$('#mailLink').textContent=CONFIG.email;$('#mailLink').href='mailto:'+CONFIG.email}
 if(CONFIG.biz.length)$('#bizInfo').innerHTML=CONFIG.biz.map(l=>`<div>${esc(l)}</div>`).join('');
 
 /* 문의 폼 */
