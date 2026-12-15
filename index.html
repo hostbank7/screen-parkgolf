@@ -24,7 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}*:not(.art *){animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 a{color:inherit}
@@ -91,8 +91,12 @@ header.top .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
 @keyframes sball{0%,45%{transform:none;opacity:0}46%{transform:none;opacity:1}52%{transform:translate(22px,-22px) scale(.92)}58%{transform:translate(44px,-40px) scale(.84)}64%{transform:translate(64px,-54px) scale(.76)}69%{transform:translate(80px,-66px) scale(.68)}73%{transform:translate(92px,-74px) scale(.6);opacity:1}75%{transform:translate(92px,-75px) scale(0);opacity:0}100%{transform:translate(92px,-75px) scale(0);opacity:0}}
 @keyframes pop{0%,74%{transform:scale(.4);opacity:0}78%{transform:scale(1.12);opacity:1}81%{transform:scale(1)}90%{transform:scale(1);opacity:1}94%,100%{transform:scale(.9);opacity:0}}
 @keyframes flag{0%,74%{transform:none}77%{transform:skewY(-12deg)}80%{transform:skewY(9deg)}83%{transform:skewY(-5deg)}86%,100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.a-arms,.a-tail,.a-ball,.a-bs,.a-flag{animation:none}.a-sball,.a-pop{animation:none;opacity:0}}
-.art svg{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 30px 60px -20px rgb(0 0 0/.5)}
+.art.paused :is(.a-arms,.a-tail,.a-ball,.a-bs,.a-flag,.a-sball,.a-pop){animation-play-state:paused}
+.playbtn{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 12px;border:0;border-radius:999px;background:rgb(8 36 25/.78);color:#f7f3ea;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.playbtn svg{width:16px;height:16px;fill:currentColor}
+.playbtn .pl,.art.paused .playbtn .pa{display:none}.art.paused .playbtn .pl{display:inline}
+@media(max-width:600px){.playbtn{top:8px;left:8px;width:40px;padding:0;justify-content:center}.playbtn span{display:none}}
+.art>svg{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 30px 60px -20px rgb(0 0 0/.5)}
 .badge{position:absolute;right:-14px;top:-22px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px -14px rgb(0 0 0/.45);max-width:250px}
 .badge b{display:block;font-size:24px;color:var(--em);letter-spacing:-.02em;line-height:1.2}
 .badge span{font-size:14px;color:var(--muted)}
@@ -448,6 +452,7 @@ dialog .form{padding:6px 26px 26px;box-shadow:none;border:0}
         <ellipse class="a-bs" cx="280" cy="408" rx="7" ry="2.2" fill="#0a2a1e" opacity=".35"/>
         <g class="a-ball"><circle cx="278" cy="402" r="6.5" fill="#fffdf8"/><path d="M274.5 399.5a4.5 4.5 0 0 1 5 -1.6" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="280" cy="404" r="1.4" fill="#e1dacb"/></g>
       </svg>
+      <button class="playbtn" type="button" id="playBtn" aria-label="애니메이션 일시정지"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg><span id="playTxt">일시정지</span></button>
       <div class="badge"><b>잔금 700만 원 무이자</b><span>기계값의 절반만 먼저 납부하고 시작하세요</span></div>
     </div>
   </div>
@@ -693,6 +698,12 @@ const CONFIG={endpoint:window.SPG_API||'',phone:'010-6839-6576',email:'',biz:[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=m=>{if(!m)return'0원';const e=Math.floor(m/10000),r=m%10000;return(e?e+'억'+(r?' ':''):'')+(r?r.toLocaleString('ko-KR')+'만':'')+' 원'};
+
+/* 히어로 애니메이션 재생·정지 (움직임 줄이기 설정이면 정지 상태로 시작) */
+const art=$('.art'),pb=$('#playBtn');
+const setPlay=on=>{art.classList.toggle('paused',!on);$('#playTxt').textContent=on?'일시정지':'스윙 보기';pb.setAttribute('aria-label',on?'애니메이션 일시정지':'애니메이션 재생')};
+try{setPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+pb.addEventListener('click',()=>setPlay(art.classList.contains('paused')));
 
 /* 가격 비교 막대 */
 const bars=[['타사 정상가',2300,'','약 2,300만'],['타사 할인가',1900,'','약 1,900만'],['하이온 정상가',1700,'us','1,700만'],['최종 판매가',1400,'final','1,400만 원']];
