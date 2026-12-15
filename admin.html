@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>상담 관리자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ea,#0b1813);--paper:light-dark(#fffdf8,#11231b);--line:light-dark(#e4ddcc,#22392e);
+--ink:light-dark(#1d2320,#ece7dc);--muted:light-dark(#5a625d,#a5afa8);--deep:light-dark(#0d3a2b,#082419);
+--em:light-dark(#0c8a62,#3cc795);--emsoft:light-dark(#e3f1ea,#143a2b);--gold:#e0b24f;--on:#f7f3ea;--red:#c2412d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:0;font-weight:700;font-size:15px;cursor:pointer;background:var(--em);color:#fff;text-decoration:none}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.gold{background:var(--gold);color:#1a1606}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=password],input[type=search],select,textarea{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--em)}
+header{background:var(--deep);color:var(--on);padding:0 max(4vw,16px)}
+header .in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+header b{font-size:18px}
+header small{opacity:.7;font-size:14px}
+header .sp{flex:1}
+header .btn.line{box-shadow:inset 0 0 0 1.5px rgb(247 243 234/.35);color:var(--on)}
+main{max-width:1200px;margin:auto;padding:24px max(4vw,16px) 64px}
+#login{max-width:400px;margin:10vh auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:32px}
+#login h1{margin:0 0 6px;font-size:26px}
+#login p{margin:0 0 20px;color:var(--muted);font-size:15px}
+#login .btn{width:100%;margin-top:12px}
+.msg{min-height:22px;margin-top:10px;font-size:14.5px;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer}
+.stat span{display:block;font-size:14px;color:var(--muted)}
+.stat b{font-size:26px;letter-spacing:-.02em}
+.stat[aria-pressed=true]{border-color:var(--em);background:var(--emsoft)}
+.stat.new b{color:var(--red)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.tools input{flex:1 1 240px;width:auto}
+.tools .note{font-size:14px;color:var(--muted)}
+.list{display:grid;gap:12px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.item.st-신규{border-left:5px solid var(--red)}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.who b{font-size:19px}
+.who a{font-weight:700;color:var(--em);text-decoration:none;font-size:17px}
+.meta{font-size:14px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.body{margin-top:10px;white-space:pre-wrap;font-size:15.5px;overflow-wrap:anywhere}
+.side{display:grid;gap:8px;align-content:start}
+.side label{font-size:13.5px;color:var(--muted);font-weight:600}
+.side textarea{min-height:76px;resize:vertical;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{min-height:40px;padding:0 14px;font-size:14px}
+.del{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 40%,transparent)}
+.saved{font-size:13.5px;color:var(--em);align-self:center}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:18px}
+.setup{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:640px;margin:8vh auto}
+.setup code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.item{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in"><b>스크린 파크골프 상담 관리자</b><small id="who"></small><span class="sp"></span>
+  <a class="btn line" href="./" target="_blank" rel="noopener">홈페이지</a>
+  <button class="btn line" id="logout" hidden>로그아웃</button></div></header>
+<main>
+  <div class="setup" id="noApi" hidden>
+    <h2 style="margin-top:0">아직 접수 서버가 연결되지 않았습니다</h2>
+    <p><code>config.js</code>의 <code>window.SPG_API</code>에 Google Apps Script 웹앱 URL을 넣으면 이 화면에서 상담 신청을 관리할 수 있습니다. 설정 방법은 저장소의 <code>apps-script/README.md</code>를 보세요.</p>
+  </div>
+
+  <form id="login" hidden>
+    <h1>관리자 로그인</h1>
+    <p>홈페이지로 들어온 상담 신청을 확인하고 관리합니다.</p>
+    <label for="pw" style="font-weight:600;font-size:15px">비밀번호</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="loginBtn">로그인</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </form>
+
+  <section id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="이름, 연락처, 지역, 내용으로 검색" aria-label="검색">
+      <button class="btn line" type="button" id="reload">새로고침</button>
+      <button class="btn line" type="button" id="csv">CSV 내려받기</button>
+      <span class="note" id="stamp"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const API=window.SPG_API||'';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token='',rows=[],statuses=['신규','연락완료','견적발송','계약','보류'],filter='전체',timer=0;
+try{token=sessionStorage.getItem('spg-admin')||''}catch(e){}
+
+const call=async body=>{
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,token})});
+  const j=await r.json();
+  if(j.error==='auth'){logout(true);throw new Error('auth')}
+  return j;
+};
+const fmt=iso=>{if(!iso)return'';const d=new Date(iso);if(isNaN(d))return iso;const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+
+const show=view=>{$('#noApi').hidden=view!=='noApi';$('#login').hidden=view!=='login';$('#app').hidden=view!=='app';$('#logout').hidden=view!=='app'};
+
+const ERR={wrong_password:'비밀번호가 맞지 않습니다.',locked:'비밀번호를 여러 번 틀려 10분 동안 잠겼습니다. 잠시 후 다시 시도하세요.',no_password:'관리자 비밀번호가 설정되지 않았습니다. Apps Script의 스크립트 속성에 ADMIN_PASSWORD를 추가하세요.'};
+$('#login').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#loginBtn');b.disabled=true;b.textContent='확인 중…';$('#loginMsg').textContent='';
+  try{const j=await call({action:'login',password:$('#pw').value});
+    if(j.ok){token=j.token;try{sessionStorage.setItem('spg-admin',token)}catch(e){}$('#pw').value='';if(j.statuses)statuses=j.statuses;start()}
+    else $('#loginMsg').textContent=ERR[j.error]||'로그인하지 못했습니다.'}
+  catch(err){$('#loginMsg').textContent='서버에 연결하지 못했습니다. 인터넷 연결과 config.js의 주소를 확인하세요.'}
+  b.disabled=false;b.textContent='로그인'});
+
+const logout=expired=>{if(token&&!expired)call({action:'logout'}).catch(()=>{});token='';try{sessionStorage.removeItem('spg-admin')}catch(e){}clearInterval(timer);rows=[];show('login');if(expired)$('#loginMsg').textContent='로그인 시간이 지났습니다. 다시 로그인하세요.'};
+$('#logout').addEventListener('click',()=>logout());
+
+const load=async quiet=>{
+  if(!quiet)$('#stamp').textContent='불러오는 중…';
+  try{const j=await call({action:'list'});if(!j.ok)throw new Error(j.error);rows=j.rows;if(j.statuses)statuses=j.statuses;render();$('#stamp').textContent='마지막 확인 '+fmt(new Date().toISOString())}
+  catch(err){if(err.message!=='auth')$('#stamp').textContent='불러오지 못했습니다. 새로고침을 눌러 다시 시도하세요.'}
+};
+const start=()=>{show('app');load();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&!document.activeElement.closest('.item'))load(true)},60000)};
+
+const render=()=>{
+  const cnt={전체:rows.length};statuses.forEach(s=>cnt[s]=rows.filter(r=>(r.status||'신규')===s).length);
+  $('#stats').innerHTML=['전체',...statuses].map(s=>`<button type="button" class="stat${s==='신규'&&cnt[s]?' new':''}" data-f="${esc(s)}" aria-pressed="${s===filter}"><span>${esc(s)}</span><b>${cnt[s]||0}</b></button>`).join('');
+  document.title=(cnt['신규']?`(${cnt['신규']}) `:'')+'상담 관리자';
+  const q=$('#q').value.trim().toLowerCase();
+  const list=rows.filter(r=>(filter==='전체'||(r.status||'신규')===filter)&&(!q||[r.name,r.tel,r.region,r.type,r.msg,r.memo].join(' ').toLowerCase().includes(q)));
+  $('#list').innerHTML=list.length?list.map(r=>{const st=r.status||'신규';return`<article class="item st-${esc(st)}" data-id="${esc(r.id)}">
+    <div><div class="who"><b>${esc(r.name)}</b><a href="tel:${esc(r.tel.replace(/[^0-9+]/g,''))}">${esc(r.tel)}</a></div>
+      <div class="meta">${esc(fmt(r.time))} 접수${r.source?' · '+esc(r.source):''}</div>
+      <div class="tags">${r.region?`<span>지역 ${esc(r.region)}</span>`:''}${r.type?`<span>${esc(r.type)}</span>`:''}</div>
+      ${r.msg?`<div class="body">${esc(r.msg)}</div>`:'<div class="body meta">문의 내용 없음</div>'}</div>
+    <div class="side"><label for="s-${esc(r.id)}">처리상태</label>
+      <select id="s-${esc(r.id)}" data-act="status">${statuses.map(s=>`<option${s===st?' selected':''}>${esc(s)}</option>`).join('')}</select>
+      <label for="m-${esc(r.id)}">메모</label><textarea id="m-${esc(r.id)}" data-act="memo" placeholder="통화 내용, 견적, 다음 연락일 등">${esc(r.memo)}</textarea>
+      <div class="row"><button class="btn" type="button" data-act="save">메모 저장</button><button class="btn del" type="button" data-act="del">삭제</button><span class="saved" aria-live="polite"></span></div>
+      ${r.updated&&r.updated!==r.time?`<div class="meta">수정 ${esc(fmt(r.updated))}</div>`:''}</div></article>`}).join('')
+   :`<div class="empty">${rows.length?'조건에 맞는 신청이 없습니다.':'아직 들어온 상담 신청이 없습니다. 홈페이지에서 신청이 들어오면 여기에 표시되고 알림 메일이 갑니다.'}</div>`;
+};
+$('#stats').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}});
+$('#q').addEventListener('input',render);
+$('#reload').addEventListener('click',()=>load());
+
+const save=async(item,patch)=>{const id=item.dataset.id,note=item.querySelector('.saved');note.textContent='저장 중…';
+  try{const j=await call({action:'update',id,...patch});if(!j.ok)throw 0;const r=rows.find(x=>x.id===id);Object.assign(r,patch,{updated:new Date().toISOString()});note.textContent='저장했습니다';
+    if(patch.status){item.className='item st-'+patch.status;const keep=item.querySelector('textarea').value;render();const t=document.querySelector(`[data-id="${CSS.escape(id)}"] textarea`);if(t)t.value=keep}}
+  catch(err){if(err&&err.message==='auth')return;note.textContent='저장하지 못했습니다';note.style.color='var(--red)'}};
+$('#list').addEventListener('change',e=>{if(e.target.dataset.act==='status')save(e.target.closest('.item'),{status:e.target.value})});
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const item=b.closest('.item');
+  if(b.dataset.act==='save')save(item,{memo:item.querySelector('textarea').value});
+  if(b.dataset.act==='del'){const r=rows.find(x=>x.id===item.dataset.id);if(!confirm(`${r.name}님의 신청을 삭제할까요? 되돌릴 수 없습니다.`))return;
+    try{const j=await call({action:'delete',id:r.id});if(j.ok){rows=rows.filter(x=>x!==r);render()}}catch(err){}}});
+
+$('#csv').addEventListener('click',()=>{
+  const head=['접수일시','이름','연락처','희망지역','공간유형','문의내용','경로','처리상태','메모'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const body=rows.map(r=>[fmt(r.time),r.name,r.tel,r.region,r.type,r.msg,r.source,r.status,r.memo].map(q).join(','));
+  const blob=new Blob(['﻿'+[head.map(q).join(','),...body].join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download=`상담신청_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+
+if(!API)show('noApi');else if(token)start();else show('login');
+}
+</script>
+</body>
+</html>

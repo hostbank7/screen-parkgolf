@@ -626,14 +626,16 @@ dialog .form{padding:6px 26px 26px;box-shadow:none;border:0}
   <div class="form" id="modalFormBox"></div>
 </dialog>
 
+<script src="config.js"></script>
 <script>
 {
-/* ── 운영 설정: 실제 배포 전에 채워 주세요 ──
-   endpoint: 구글 Apps Script 웹앱 URL(https://script.google.com/macros/s/…/exec).
+/* ── 운영 설정 ──
+   endpoint: 상담 접수 주소. config.js의 window.SPG_API에서 가져옵니다(관리자 페이지와 공유).
              배포 방법은 apps-script/README.md 참고. 비워 두면 미리보기 모드로 동작합니다.
+   email: 상담 섹션에 표시할 이메일. 상담은 홈페이지로만 받기 위해 비워 둡니다.
    phone: 상담 전화번호. 비워 두면 전화 영역이 숨겨집니다.
    biz: 푸터에 표시할 사업자 정보 줄 목록. */
-const CONFIG={endpoint:'',phone:'010-6839-6576',email:'screenparkgolf70@gmail.com',biz:[
+const CONFIG={endpoint:window.SPG_API||'',phone:'010-6839-6576',email:'',biz:[
   '상호 (주)고호랩스 · 대표이사 고용호 · 사업자등록번호 686-88-02794',
   '주소 서울특별시 서초구 마방로6길 8-19 (양재동) 한림빌딩 5층',
   '직통 010-6839-6576 · 팩스 050-4369-6576 · 이메일 screenparkgolf70@gmail.com']};
