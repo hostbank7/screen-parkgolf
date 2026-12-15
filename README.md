@@ -15,7 +15,7 @@
 
 `index.html` 아래쪽 스크립트의 `CONFIG`:
 
-- `endpoint`: 상담 신청을 받을 주소. 비워 두면 신청 내용을 화면에 보여 주고 복사만 할 수 있습니다(자동 전송 안 됨).
+- `endpoint`: 상담 신청을 받을 Google Apps Script 웹앱 URL. 설정 방법은 [apps-script/README.md](apps-script/README.md)를 보세요. 비워 두면 신청 내용을 화면에 보여 주고 복사만 할 수 있습니다(자동 전송 안 됨).
 - `phone`: 상담 전화번호. 비워 두면 전화 영역이 숨겨집니다.
 - `biz`: 푸터에 표시할 사업자 정보 줄 목록.
 
